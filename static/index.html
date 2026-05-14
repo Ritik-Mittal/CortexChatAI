@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CortexChat AI: Multi-Source Intelligence with Podcast generation</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===================================================== -->
+    <!-- APP -->
+    <!-- ===================================================== -->
+
+    <div class="app-shell">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand-block">
+                <div class="brand-logo">
+                    <i data-lucide="brain-circuit"></i>
+                </div>
+
+                <div class="brand-text">
+                    <h2>CortexChat AI</h2>
+                    <p>AI Workspace</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-btn active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+
+                <button class="nav-btn" id="btn-add-source-side">
+                    <i data-lucide="plus-circle"></i>
+                    <span>Add Source</span>
+                </button>
+
+                <button class="nav-btn" id="btn-add-note-side">
+                    <i data-lucide="sticky-note"></i>
+                    <span>Add Note</span>
+                </button>
+
+                <button class="nav-btn" id="btn-studio-side">
+                    <i data-lucide="headphones"></i>
+                    <span>Podcast</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <button class="theme-toggle" id="theme-toggle">
+                    <i data-lucide="moon"></i>
+                    <span>Theme</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ===================================================== -->
+        <!-- MAIN -->
+        <!-- ===================================================== -->
+
+        <main class="main-shell">
+
+            <!-- Top Header -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <h1>CortexChat AI: Multi-Source Intelligence with Podcast generation</h1>
+                    <p>Upload files, websites, YouTube videos and chat with your private knowledge base.</p>
+                </div>
+
+                <div class="topbar-right">
+
+                    <button class="btn btn-light" id="btn-add-source">
+                        <i data-lucide="plus"></i>
+                        Add Source
+                    </button>
+
+                    <button class="btn btn-primary" id="btn-studio">
+                        <i data-lucide="headphones"></i>
+                        Podcast Studio
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- ===================================================== -->
+            <!-- DASHBOARD -->
+            <!-- ===================================================== -->
+
+            <section class="dashboard-grid">
+
+                <!-- Sources -->
+                <section class="card-panel">
+
+                    <div class="card-head">
+                        <div>
+                            <h3>Sources</h3>
+                            <p>Your uploaded knowledge assets</p>
+                        </div>
+
+                        <button class="icon-round" id="btn-add-source-mini">
+                            <i data-lucide="plus"></i>
+                        </button>
+                    </div>
+
+                    <div class="card-body scroll-area" id="sources-list">
+
+                        <div class="empty-box">
+                            <i data-lucide="database"></i>
+                            <p>No sources uploaded yet</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Notes -->
+                <section class="card-panel">
+
+                    <div class="card-head">
+                        <div>
+                            <h3>Notes</h3>
+                            <p>Personal context for better answers</p>
+                        </div>
+
+                        <button class="icon-round" id="btn-add-note">
+                            <i data-lucide="plus"></i>
+                        </button>
+                    </div>
+
+                    <div class="card-body scroll-area" id="notes-list">
+
+                        <div class="empty-box">
+                            <i data-lucide="sticky-note"></i>
+                            <p>No notes yet</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Chat -->
+                <section class="chat-panel">
+
+                    <div class="chat-head">
+
+                        <div>
+                            <h3>Chat With Notebook</h3>
+                            <p>Ask questions grounded in your sources</p>
+                        </div>
+
+                        <div class="chat-head-actions">
+
+                            <button class="btn btn-light btn-sm" id="btn-reset-chat">
+                                <i data-lucide="refresh-cw"></i>
+                                Reset
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="chat-body" id="chat-history">
+
+                        <div class="empty-chat">
+                            <i data-lucide="message-circle"></i>
+                            <h4>Start a conversation</h4>
+                            <p>Ask anything about uploaded sources.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="chat-input-wrap">
+
+                        <form id="chat-form">
+
+                            <input type="text" id="chat-input" placeholder="Ask a question..." autocomplete="off">
+
+                            <button type="submit" class="send-btn">
+                                <i data-lucide="send"></i>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- SOURCE MODAL -->
+    <!-- ===================================================== -->
+
+    <div class="modal-wrap" id="source-modal">
+
+        <div class="modal-box large-modal">
+
+            <div class="modal-head">
+                <h3>Add Source</h3>
+                <button class="icon-round close-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="tab-row">
+
+                    <button class="tab-btn active" data-tab="upload">File</button>
+                    <button class="tab-btn" data-tab="url">URL</button>
+                    <button class="tab-btn" data-tab="youtube">YouTube</button>
+                    <button class="tab-btn" data-tab="text">Text</button>
+
+                </div>
+
+
+                <!-- File -->
+                <div class="tab-panel active" id="tab-upload">
+
+                    <form id="form-upload">
+
+                        <label class="upload-box">
+
+                            <input type="file" id="file-input" accept=".pdf,.txt,.md,.docx,.mp3,.wav,.m4a">
+
+                            <i data-lucide="upload-cloud"></i>
+                            <h4 id="file-name-display">Drop file or click to browse</h4>
+                            <p>PDF, TXT, MD, DOCX, Audio</p>
+
+                        </label>
+
+                        <button class="btn btn-primary full" type="submit">
+                            Upload File
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- URL -->
+                <div class="tab-panel" id="tab-url">
+
+                    <form id="form-url">
+
+                        <textarea id="url-input" class="input-area" rows="5" placeholder="Enter URL"></textarea>
+
+                        <button class="btn btn-primary full" type="submit">
+                            Process URLs
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- YouTube -->
+                <div class="tab-panel" id="tab-youtube">
+
+                    <form id="form-youtube">
+
+                        <input id="youtube-input" class="input-line" type="url"
+                            placeholder="https://youtube.com/watch?v=...">
+
+                        <button class="btn btn-primary full" type="submit">
+                            Process Video
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Text -->
+                <div class="tab-panel" id="tab-text">
+
+                    <form id="form-text">
+
+                        <textarea id="text-input" class="input-area" rows="8"
+                            placeholder="Paste text here..."></textarea>
+
+                        <button class="btn btn-primary full" type="submit">
+                            Process Text
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ===================================================== -->
+    <!-- NOTE MODAL -->
+    <!-- ===================================================== -->
+
+    <div class="modal-wrap" id="note-modal">
+
+        <div class="modal-box">
+
+            <div class="modal-head">
+                <h3>Create Note</h3>
+                <button class="icon-round close-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form id="form-note">
+
+                    <input type="text" id="note-title" class="input-line" placeholder="Note title">
+
+                    <textarea id="note-content" class="input-area" rows="7" placeholder="Write your note..."></textarea>
+
+                    <button class="btn btn-primary full">
+                        Save Note
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ===================================================== -->
+    <!-- LOADER -->
+    <!-- ===================================================== -->
+
+    <div class="loader-wrap" id="loader">
+
+        <div class="loader-box">
+
+            <div class="spinner"></div>
+            <p id="loader-text">Processing...</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="modal-wrap" id="podcast-modal">
+
+        <div class="modal-box">
+
+            <div class="modal-head">
+                <h3>Podcast Studio</h3>
+                <button class="icon-round close-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form id="form-podcast">
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: 700;">Select Sources</label>
+                        <div id="podcast-source-list" class="source-checkbox-list scroll-area"
+                            style="max-height: 200px; border: 1px solid var(--line); border-radius: 12px; padding: 10px; overflow-y: auto;">
+                            <!-- Populated via JS -->
+                            <p style="color: var(--text-soft); font-size: 14px; text-align: center; padding: 20px;">No
+                                sources available</p>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px;">
+
+                        <div>
+                            <label
+                                style="display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600;">Style</label>
+                            <select id="podcast-style" class="input-line" style="margin-bottom: 0;">
+                                <option value="conversational">Conversational</option>
+                                <option value="formal">Formal / Academic</option>
+                                <option value="storytelling">Storytelling</option>
+                                <option value="debate">Debate</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label
+                                style="display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600;">Length</label>
+                            <select id="podcast-length" class="input-line" style="margin-bottom: 0;">
+                                <option value="2 minutes">Short (2 min)</option>
+                                <option value="5 minutes" selected>Medium (5 min)</option>
+                                <option value="10 minutes">Long (10 min)</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-primary full" type="submit">
+                        <i data-lucide="sparkles"></i>
+                        Generate Podcast
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
